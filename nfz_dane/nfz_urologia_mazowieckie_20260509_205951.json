@@ -1,0 +1,199 @@
+{
+  "metadata": {
+    "generated_at": "2026-05-09T20:59:50.746447",
+    "province": "mazowieckie",
+    "province_code": "14",
+    "api_base": "https://api.nfz.gov.pl/app",
+    "procedure_codes_analysed": {
+      "88.761": "USG prostaty przezodbytniczy (TRUS)",
+      "88.760": "USG prostaty przezbrzuszny",
+      "88.972": "MRI miednicy mniejszej bez kontrastu",
+      "88.973": "MRI miednicy mniejszej z kontrastem",
+      "88.974": "MRI miednicy mniejszej – spektroskopia"
+    }
+  },
+  "queues": {
+    "urologia_amb": {
+      "label": "Poradnia urologiczna (ambulatoryjna)",
+      "benefit_query": "urolog",
+      "case_type": 2,
+      "count": 0,
+      "avg_wait_days": null,
+      "min_wait_days": null,
+      "max_wait_days": null,
+      "providers": []
+    },
+    "urologia_szp": {
+      "label": "Oddział urologii (szpitalny)",
+      "benefit_query": "oddział urologii",
+      "case_type": 1,
+      "count": 0,
+      "avg_wait_days": null,
+      "min_wait_days": null,
+      "max_wait_days": null,
+      "providers": []
+    },
+    "mri_miednica": {
+      "label": "MRI miednicy mniejszej",
+      "benefit_query": "rezonans magnetyczny miednicy",
+      "case_type": 2,
+      "count": 0,
+      "avg_wait_days": null,
+      "min_wait_days": null,
+      "max_wait_days": null,
+      "providers": []
+    },
+    "mri_prostata": {
+      "label": "MRI prostaty (mpMRI)",
+      "benefit_query": "rezonans magnetyczny prostaty",
+      "case_type": 2,
+      "count": 0,
+      "avg_wait_days": null,
+      "min_wait_days": null,
+      "max_wait_days": null,
+      "providers": []
+    },
+    "usg_prostata": {
+      "label": "USG prostaty",
+      "benefit_query": "usg prostaty",
+      "case_type": 2,
+      "count": 0,
+      "avg_wait_days": null,
+      "min_wait_days": null,
+      "max_wait_days": null,
+      "providers": []
+    },
+    "onkologia_urol": {
+      "label": "Onkologia urologiczna (ambulatoryjna)",
+      "benefit_query": "urologia onkologiczna",
+      "case_type": 2,
+      "count": 0,
+      "avg_wait_days": null,
+      "min_wait_days": null,
+      "max_wait_days": null,
+      "providers": []
+    }
+  },
+  "krn": {
+    "source": "Krajowy Rejestr Nowotworów – Centrum Onkologii Warszawa",
+    "url": "https://onkologia.org.pl/pl/raporty",
+    "note": "KRN nie posiada publicznego API. Dane poniżej z raportów rocznych KRN.",
+    "icd10": "C61 – nowotwór złośliwy gruczołu krokowego",
+    "polska_2022": {
+      "nowe_przypadki": 20812,
+      "standaryzowany_wskaznik": 38.4,
+      "smiertelnosc": 5318
+    },
+    "mazowieckie_szacunek": {
+      "data_year": 2022,
+      "udzial_ludnosci_pct": 14.8,
+      "nowe_przypadki_szacunek": 3080,
+      "metoda": "proporcja ludności woj. mazowieckiego do krajowej",
+      "uwaga": "Dane przybliżone – dokładne wymagają zapytania do CO-I"
+    },
+    "linki": {
+      "KRN raport": "https://onkologia.org.pl/pl/raporty",
+      "CO-I Warszawa": "https://www.coi.waw.pl",
+      "NFZ statystyki": "https://statystyki.nfz.gov.pl"
+    }
+  },
+  "benchmark": {
+    "dane_wejsciowe": {
+      "nowe_przypadki_C61_rocznie": 3080,
+      "poradnie_urologiczne_amb": 0,
+      "oddzialy_urologii_szp": 0,
+      "podmioty_MRI": 0,
+      "podmioty_USG_prostaty": 0,
+      "avg_wait_urologia_dni": null
+    },
+    "wskazniki": {
+      "poradnie_na_1000_nowych": 0.0,
+      "podmioty_MRI_per_diagnoza": 0.0,
+      "podmioty_USG_per_diagnoza": 0.0,
+      "laczne_imaging_per_diagnoza": 0.0
+    },
+    "oceny": {
+      "MRI_per_diagnoza": "🔴 PONIŻEJ PROGU ALARMOWEGO",
+      "USG_per_diagnoza": "🔴 PONIŻEJ PROGU ALARMOWEGO",
+      "lacznie_per_diagnoza": "🔴 PONIŻEJ PROGU ALARMOWEGO",
+      "czas_oczekiwania": "brak danych"
+    },
+    "benchmarki_referencyjne": {
+      "mri_per_diagnosis": {
+        "min": 4.0,
+        "max": 5.0,
+        "alarm": 2.0
+      },
+      "trus_per_diagnosis": {
+        "min": 2.0,
+        "max": 3.0,
+        "alarm": 1.0
+      },
+      "total_imaging_per_diag": {
+        "min": 8.0,
+        "max": 15.0,
+        "alarm": 4.0
+      },
+      "biopsy_per_diagnosis": {
+        "min": 1.5,
+        "max": 2.5,
+        "alarm": 1.0
+      },
+      "urology_wait_days": {
+        "ok": 60,
+        "alarm": 120
+      },
+      "mri_negative_rate_pct": {
+        "expected": 60,
+        "note": "PI-RADS 1-2 w przesiewie"
+      }
+    },
+    "uwagi": [
+      "Wskaźniki per diagnoza oparte na LICZBIE PODMIOTÓW, nie liczbie badań.",
+      "Liczba faktycznie wykonanych procedur wymaga danych z Raportu NFZ lub OW NFZ.",
+      "Pobierz dane proceduralne z: https://statystyki.nfz.gov.pl (zakładka Świadczenia).",
+      "Dla dokładnego benchmarkingu porównaj z powiatami sąsiednimi i woj. śląskim/małopolskim."
+    ]
+  },
+  "jak_uzyskac_dane_proceduralne": {
+    "temat": "Liczba wykonanych procedur (ICD-9) – jak uzyskać",
+    "opcje": {
+      "1_statystyki_nfz": {
+        "opis": "Portal Statystyczny NFZ – raporty wykonanych świadczeń",
+        "url": "https://statystyki.nfz.gov.pl",
+        "dane": "Liczba procedur wg ICD-9, województwo, rok rozliczeniowy",
+        "format": "Excel / CSV do pobrania"
+      },
+      "2_csioz_smz": {
+        "opis": "Centrum e-Zdrowia – System Monitorowania Zagrożeń",
+        "url": "https://smz.ezdrowie.gov.pl",
+        "dane": "Dane agregowane o procedurach medycznych"
+      },
+      "3_ow_nfz_mazowieckie": {
+        "opis": "OW NFZ Mazowieckie – Wydział Analiz i Statystyki",
+        "url": "https://www.nfz-warszawa.pl",
+        "kontakt": "Wniosek o dane na podstawie ustawy o dostępie do informacji publicznej",
+        "procedury_ICD9": [
+          "88.761",
+          "88.760",
+          "88.972",
+          "88.973",
+          "88.974"
+        ]
+      },
+      "4_api_nfz_otwarte_dane": {
+        "opis": "NFZ Open Data API – dostępne endpointy",
+        "url": "https://api.nfz.gov.pl",
+        "dostepne": [
+          "GET /app/queues – kolejki (czas oczekiwania)",
+          "GET /app/agreements – umowy z NFZ",
+          "GET /app/providers – świadczeniodawcy"
+        ],
+        "niedostepne": [
+          "Liczba wykonanych procedur wg ICD-9",
+          "Liczba rozpoznań wg ICD-10 per powiat"
+        ]
+      }
+    }
+  }
+}
